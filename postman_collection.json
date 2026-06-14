@@ -1,0 +1,456 @@
+{
+  "info": {
+    "_postman_id": "b5f7e8a2-4f2c-4ddf-b78f-6f2d6f4d0001",
+    "name": "task1 graphql api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "queries",
+      "item": [
+        {
+          "name": "get all users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ getAllUsers { id name } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "get user by id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ($id: ID!) { getUserById(id: $id) { id name posts { id title } comments { id text } } }\",\n  \"variables\": {\n    \"id\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "get all posts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ getAllPosts { id title content userId } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "get post by id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ($id: ID!) { getPostById(id: $id) { id title content user { id name } comments { id text } } }\",\n  \"variables\": {\n    \"id\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "get all comments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ getAllComments { id text userId postId } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "get comment by id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ($id: ID!) { getCommentById(id: $id) { id text user { id name } post { id title } } }\",\n  \"variables\": {\n    \"id\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "get posts by user id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ($userId: ID!) { getPostsByUserId(userId: $userId) { id title content } }\",\n  \"variables\": {\n    \"userId\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "get user by post id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ($postId: ID!) { getUserByPostId(postId: $postId) { id name } }\",\n  \"variables\": {\n    \"postId\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "get comments by post id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ($postId: ID!) { getCommentsByPostId(postId: $postId) { id text userId } }\",\n  \"variables\": {\n    \"postId\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "get post by comment id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query ($commentId: ID!) { getPostByCommentId(commentId: $commentId) { id title content } }\",\n  \"variables\": {\n    \"commentId\": \"1\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "mutations",
+      "item": [
+        {
+          "name": "add user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($name: String!) { addUser(name: $name) { id name } }\",\n  \"variables\": {\n    \"name\": \"ali\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "update user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($id: ID!, $name: String!) { updateUser(id: $id, name: $name) { id name } }\",\n  \"variables\": {\n    \"id\": \"1\",\n    \"name\": \"islam updated\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "delete user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($id: ID!) { deleteUser(id: $id) }\",\n  \"variables\": {\n    \"id\": \"5\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "add post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($title: String!, $content: String!, $userId: ID!) { addPost(title: $title, content: $content, userId: $userId) { id title content userId } }\",\n  \"variables\": {\n    \"title\": \"harry potter and the friendly owl\",\n    \"content\": \"harry writes a short note about hogwarts.\",\n    \"userId\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "update post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($id: ID!, $title: String, $content: String, $userId: ID) { updatePost(id: $id, title: $title, content: $content, userId: $userId) { id title content userId } }\",\n  \"variables\": {\n    \"id\": \"1\",\n    \"title\": \"harry potter and the tiny owl updated\",\n    \"content\": \"a small updated story about hogwarts.\",\n    \"userId\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "delete post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($id: ID!) { deletePost(id: $id) }\",\n  \"variables\": {\n    \"id\": \"5\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "add comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($text: String!, $userId: ID!, $postId: ID!) { addComment(text: $text, userId: $userId, postId: $postId) { id text userId postId } }\",\n  \"variables\": {\n    \"text\": \"nice hogwarts post\",\n    \"userId\": \"2\",\n    \"postId\": \"1\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "update comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($id: ID!, $text: String, $userId: ID, $postId: ID) { updateComment(id: $id, text: $text, userId: $userId, postId: $postId) { id text userId postId } }\",\n  \"variables\": {\n    \"id\": \"1\",\n    \"text\": \"updated comment text\",\n    \"userId\": \"3\",\n    \"postId\": \"2\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "delete comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ($id: ID!) { deleteComment(id: $id) }\",\n  \"variables\": {\n    \"id\": \"5\"\n  }\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
